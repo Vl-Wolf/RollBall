@@ -1,9 +1,15 @@
+#Folders
 Binaries
 DerivedDataCache
 Intermediate
 Saved
 .vscode
 .vs
+.idea
+Build
+
+
+#Files
 *.VC.db
 *.opensdf
 *.opendb
@@ -12,3 +18,7 @@ Saved
 *.suo
 *.xcodeproj
 *.xcworkspace
+*.vsconfig
+*.pdb
+*.sym
+*.log
