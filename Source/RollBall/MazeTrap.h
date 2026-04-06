@@ -16,7 +16,9 @@ public:
 
 	AMazeTrap();
 	
-	bool bIsExit = false;
+	void SetExit(bool Exit);
+	
+	void SetTriggerBounds(const FVector& TriggerSize);
 
 protected:
 
@@ -26,6 +28,9 @@ private:
 	
 	UPROPERTY()
 	UBoxComponent* TriggerBox;
+	
+	UPROPERTY()
+	bool bIsExit = false;
 	
 	UFUNCTION()
 	void OnOverlapBegin(UPrimitiveComponent* OverlapComponent, AActor* OtherActor, 

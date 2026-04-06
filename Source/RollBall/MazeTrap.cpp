@@ -16,6 +16,17 @@ AMazeTrap::AMazeTrap()
 	TriggerBox->SetHiddenInGame(false);
 }
 
+void AMazeTrap::SetExit(bool Exit)
+{
+	bIsExit = Exit;
+}
+
+void AMazeTrap::SetTriggerBounds(const FVector& TriggerSize)
+{
+	if (TriggerBox)
+		TriggerBox->SetBoxExtent(TriggerSize);
+}
+
 void AMazeTrap::BeginPlay()
 {
 	Super::BeginPlay();

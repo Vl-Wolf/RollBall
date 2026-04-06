@@ -33,6 +33,12 @@ public:
 	UPROPERTY(EditAnywhere, Category="MazeGenerator|Mesh")
 	UStaticMesh* TrapFloorMesh;
 	
+	UPROPERTY(EditAnywhere, Category="MazeGenerator|Mesh")
+	UMaterial* BaseMaterial;
+	
+	UPROPERTY(EditAnywhere, Category="MazeGenerator|Mesh")
+	UMaterialInstanceDynamic* BaseMaterialDynamic;
+	
 	UPROPERTY(EditAnywhere, Category="MazeGenerator", meta=(ClampMin="0", ClampMax="100"))
 	int32 TrapChance = 10;
 	

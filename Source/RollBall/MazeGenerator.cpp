@@ -18,6 +18,9 @@ void AMazeGenerator::GenerateMaze()
 	
 	int32 Seed = 0;
 	
+	if (BaseMaterial)
+		BaseMaterialDynamic = UMaterialInstanceDynamic::Create(BaseMaterial, this);
+	
 	if (URB_GameInstance* GI = Cast<URB_GameInstance>(GetGameInstance()))
 	{
 		Seed = GI->MazeSeed;
@@ -54,7 +57,10 @@ void AMazeGenerator::GenerateMaze()
 	FVector ExitLocation = GetActorLocation() + CellOrigin(MazeSizeX - 1, MazeSizeY - 1) + FVector(CellSize * 0.5f, CellSize * 0.5f, 0.0f);
 	AMazeTrap* Exit = GetWorld()->SpawnActor<AMazeTrap>(AMazeTrap::StaticClass(), ExitLocation, FRotator::ZeroRotator);
 	if (Exit)
-		Exit->bIsExit = true;
+	{
+		Exit->SetExit(true);
+		Exit->SetTriggerBounds(FVector(150.0f, 150.0f, 10.0f));
+	}
 }
 
 void AMazeGenerator::ClearMaze()
@@ -111,6 +117,12 @@ void AMazeGenerator::SpawnFloor(int32 X, int32 Y, FRandomStream& Stream)
 	{
 		FVector TrapLocation = GetActorLocation() + CellOrigin(X, Y) + FVector(CellSize * 0.5f, CellSize * 0.5f, 0.0f);
 		GetWorld()->SpawnActor<AMazeTrap>(AMazeTrap::StaticClass(), TrapLocation, FRotator::ZeroRotator);
+	}
+	
+	if (bIsEnd && BaseMaterialDynamic)
+	{
+		C->SetMaterial(0, BaseMaterialDynamic);
+		BaseMaterialDynamic->SetVectorParameterValue(TEXT("Color"), FLinearColor::Green);
 	}
 }
 
