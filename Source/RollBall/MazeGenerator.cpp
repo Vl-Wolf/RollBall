@@ -3,6 +3,9 @@
 
 #include "MazeGenerator.h"
 
+#include "MazeTrap.h"
+#include "RB_GameInstance.h"
+
 
 AMazeGenerator::AMazeGenerator()
 {
@@ -11,16 +14,26 @@ AMazeGenerator::AMazeGenerator()
 
 void AMazeGenerator::GenerateMaze()
 {
-	ClearMaze();
-	Grid.Init(0, MazeSizeX * MazeSizeY);
+	ClearMaze();;
+	
+	int32 Seed = 0;
+	
+	if (URB_GameInstance* GI = Cast<URB_GameInstance>(GetGameInstance()))
+	{
+		Seed = GI->MazeSeed;
+	}
+		
+	FRandomStream RandomStream(Seed);
+	
+	Grid.Init(0, MazeSizeX * MazeSizeY);	
 	Visited.Init(false, MazeSizeX * MazeSizeY);
-	CarvePassages(0, 0);
+	CarvePassages(0, 0, RandomStream);
 	
 	for (int32 y = 0; y < MazeSizeY; ++y)
 	{
 		for (int32 x = 0; x < MazeSizeX; ++x)
 		{
-			SpawnFloor(x, y);
+			SpawnFloor(x, y, RandomStream);
 			
 			uint8 Cell = Grid[y * MazeSizeX + x];
 			
@@ -37,6 +50,11 @@ void AMazeGenerator::GenerateMaze()
 	{
 		SpawnWallE(-1, y);
 	}
+	
+	FVector ExitLocation = GetActorLocation() + CellOrigin(MazeSizeX - 1, MazeSizeY - 1) + FVector(CellSize * 0.5f, CellSize * 0.5f, 0.0f);
+	AMazeTrap* Exit = GetWorld()->SpawnActor<AMazeTrap>(AMazeTrap::StaticClass(), ExitLocation, FRotator::ZeroRotator);
+	if (Exit)
+		Exit->bIsExit = true;
 }
 
 void AMazeGenerator::ClearMaze()
@@ -46,7 +64,7 @@ void AMazeGenerator::ClearMaze()
 	SpawnedComponents.Empty();
 }
 
-void AMazeGenerator::CarvePassages(int32 CX, int32 CY)
+void AMazeGenerator::CarvePassages(int32 CX, int32 CY, FRandomStream& Stream)
 {
 	Visited[CY * MazeSizeX + CX] = true;
 	
@@ -54,7 +72,7 @@ void AMazeGenerator::CarvePassages(int32 CX, int32 CY)
 	
 	for (int32 i = 3; i > 0; --i)
 	{
-		int32 j = FMath::RandRange(0, i);
+		int32 j = Stream.RandRange(0, i);
 		Dirs.Swap(i, j);
 	}
 	
@@ -68,17 +86,17 @@ void AMazeGenerator::CarvePassages(int32 CX, int32 CY)
 			if (D.Value == 1) Grid[NY * MazeSizeX + NX] |= 0b01;
 			if (D.Key == -1) Grid[NY * MazeSizeX + NX] |= 0b10;
 			
-			CarvePassages(NX, NY);
+			CarvePassages(NX, NY, Stream);
 		}
 	}
 }
 
-void AMazeGenerator::SpawnFloor(int32 X, int32 Y)
+void AMazeGenerator::SpawnFloor(int32 X, int32 Y, FRandomStream& Stream)
 {
 	bool bIsStart = (X == 0 && Y == 0);
 	bool bIsEnd = (X == MazeSizeX - 1 && Y == MazeSizeY - 1);
 	
-	bool bIsTrap = TrapFloorMesh && !bIsStart && !bIsEnd && FMath::FRand() < TrapChance;
+	bool bIsTrap = TrapFloorMesh && !bIsStart && !bIsEnd && Stream.RandRange(0, 99) < TrapChance;
 	
 	auto* C = NewObject<UStaticMeshComponent>(this);
 	
@@ -88,6 +106,12 @@ void AMazeGenerator::SpawnFloor(int32 X, int32 Y)
 	C->RegisterComponent();
 	
 	SpawnedComponents.Add(C);
+
+	if (bIsTrap)
+	{
+		FVector TrapLocation = GetActorLocation() + CellOrigin(X, Y) + FVector(CellSize * 0.5f, CellSize * 0.5f, 0.0f);
+		GetWorld()->SpawnActor<AMazeTrap>(AMazeTrap::StaticClass(), TrapLocation, FRotator::ZeroRotator);
+	}
 }
 
 void AMazeGenerator::SpawnWallS(int32 X, int32 Y)
@@ -128,7 +152,6 @@ void AMazeGenerator::BeginPlay()
 	Super::BeginPlay();
 	
 	GenerateMaze();
-	
 }
 
 

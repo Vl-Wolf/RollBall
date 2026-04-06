@@ -33,8 +33,8 @@ public:
 	UPROPERTY(EditAnywhere, Category="MazeGenerator|Mesh")
 	UStaticMesh* TrapFloorMesh;
 	
-	UPROPERTY(EditAnywhere, Category="MazeGenerator", meta=(ClampMin="0.0", ClampMax="1.0"))
-	float TrapChance = 0.1f;
+	UPROPERTY(EditAnywhere, Category="MazeGenerator", meta=(ClampMin="0", ClampMax="100"))
+	int32 TrapChance = 10;
 	
 	UFUNCTION(CallInEditor, Category="MazeGenerator")
 	void GenerateMaze();
@@ -50,9 +50,9 @@ private:
 	
 	TArray<uint8> Grid;
 	TArray<bool> Visited;
-	
-	void CarvePassages(int32 CX, int32 CY);
-	void SpawnFloor(int32 X, int32 Y);
+		
+	void CarvePassages(int32 CX, int32 CY, FRandomStream& Stream);
+	void SpawnFloor(int32 X, int32 Y, FRandomStream& Stream);
 	void SpawnWallS(int32 X, int32 Y);
 	void SpawnWallE(int32 X, int32 Y);
 	
