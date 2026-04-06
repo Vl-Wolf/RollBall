@@ -30,6 +30,12 @@ public:
 	UPROPERTY(EditAnywhere,Category="MazeGenerator|Mesh")
 	UStaticMesh* WallMesh;
 	
+	UPROPERTY(EditAnywhere, Category="MazeGenerator|Mesh")
+	UStaticMesh* TrapFloorMesh;
+	
+	UPROPERTY(EditAnywhere, Category="MazeGenerator", meta=(ClampMin="0.0", ClampMax="1.0"))
+	float TrapChance = 0.1f;
+	
 	UFUNCTION(CallInEditor, Category="MazeGenerator")
 	void GenerateMaze();
 	

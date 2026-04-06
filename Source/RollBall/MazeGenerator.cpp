@@ -75,45 +75,46 @@ void AMazeGenerator::CarvePassages(int32 CX, int32 CY)
 
 void AMazeGenerator::SpawnFloor(int32 X, int32 Y)
 {
+	bool bIsStart = (X == 0 && Y == 0);
+	bool bIsEnd = (X == MazeSizeX - 1 && Y == MazeSizeY - 1);
+	
+	bool bIsTrap = TrapFloorMesh && !bIsStart && !bIsEnd && FMath::FRand() < TrapChance;
+	
 	auto* C = NewObject<UStaticMeshComponent>(this);
-	C->SetStaticMesh(FloorMesh);
+	
+	C->SetStaticMesh(bIsTrap ? TrapFloorMesh : FloorMesh);
 	C->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
 	C->SetRelativeLocation(CellOrigin(X, Y));
-	
-	//float s = CellSize / 100.0f;
-	
-	//C->SetRelativeScale3D(FVector(s, s, 1.0f));
 	C->RegisterComponent();
+	
 	SpawnedComponents.Add(C);
 }
 
 void AMazeGenerator::SpawnWallS(int32 X, int32 Y)
 {
 	auto* C = NewObject<UStaticMeshComponent>(this);
+	
 	C->SetStaticMesh(WallMesh);
 	C->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
-	
 	FVector Location = CellOrigin(X, Y);
 	C->SetRelativeLocation(Location);
 	C->SetRelativeRotation(FRotator(0.0f, 0.0f, 0.0f));
-	
-	//C->SetRelativeScale3D(FVector(CellSize/100.0f, 1.0f, 1.0f));
 	C->RegisterComponent();
+	
 	SpawnedComponents.Add(C);
 }
 
 void AMazeGenerator::SpawnWallE(int32 X, int32 Y)
 {
 	auto* C = NewObject<UStaticMeshComponent>(this);
+	
 	C->SetStaticMesh(WallMesh);
 	C->AttachToComponent(RootComponent, FAttachmentTransformRules::KeepRelativeTransform);
-	
 	FVector Location = CellOrigin(X, Y) + FVector(CellSize, 0, 0);
 	C->SetRelativeLocation(Location);
 	C->SetRelativeRotation(FRotator(0.0f, 90.0f, 0.0f));
-	
-	//C->SetRelativeScale3D(FVector(CellSize/100.0f, 1.0f, 1.0f));
 	C->RegisterComponent();
+	
 	SpawnedComponents.Add(C);
 }
 
@@ -125,6 +126,8 @@ FVector AMazeGenerator::CellOrigin(int32 X, int32 Y)
 void AMazeGenerator::BeginPlay()
 {
 	Super::BeginPlay();
+	
+	GenerateMaze();
 	
 }
 
