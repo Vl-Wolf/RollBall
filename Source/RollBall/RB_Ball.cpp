@@ -45,7 +45,6 @@ void ARB_Ball::BeginPlay()
 			PC->SetViewTargetWithBlend(LevelCamera);
 		}
 	}
-	
 }
 
 void ARB_Ball::Move(const FInputActionValue& Value)
@@ -69,15 +68,21 @@ void ARB_Ball::Move(const FInputActionValue& Value)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("ARB_Ball::Move - Controller is NULL"));
 	}
-	
-	
+}
+
+void ARB_Ball::Exit(const FInputActionValue& Value)
+{
+	if (APlayerController* PC = Cast<APlayerController>(Controller))
+	{
+		UKismetSystemLibrary::QuitGame(GetWorld(), PC, EQuitPreference::Quit, true);
+	}
 }
 
 
 void ARB_Ball::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	
+		
 	if (Velocity.Length() > 0.0f)
 	{
 		PhysicsArrow->SetWorldRotation(FRotationMatrix::MakeFromX(Velocity).Rotator());
@@ -90,6 +95,9 @@ void ARB_Ball::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
 	{
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ARB_Ball::Move);
+		
+		EnhancedInputComponent->BindAction(ExitAction, ETriggerEvent::Started, this, &ARB_Ball::Exit);
+		
 	}
 }
 

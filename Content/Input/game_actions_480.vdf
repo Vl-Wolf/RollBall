@@ -1,0 +1,32 @@
+"In Game Actions"
+{
+    "actions"
+    {
+        "GameControls"
+        {
+            "title"          "#Set_GameControls"
+            "StickPadGyro"
+            {
+                "Move"
+                {
+                    "title"      "#Action_Move"
+                    "input_mode" "joystick_move"
+                }
+                "Gyro"
+                {
+                    "title"      "#Action_Gyro"
+                    "input_mode" "absolute_mouse"
+                }
+            }
+        }
+    }
+    "localization"
+    {
+        "english"
+        {
+            "Set_GameControls"  "Game Controls"
+            "Action_Move"       "Move"
+            "Action_Gyro"       "Gyroscope"
+        }
+    }
+}

@@ -22,6 +22,9 @@ class ROLLBALL_API ARB_Ball : public APawn
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Ball|Input", meta=(AllowPrivateAccess="true"))
 	UInputAction* MoveAction;
 	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Ball|Input", meta=(AllowPrivateAccess="true"))
+	UInputAction* ExitAction;
+	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Ball|Component", meta=(AllowPrivateAccess="true"))
 	UArrowComponent* ForwardArrow;
 	
@@ -37,6 +40,8 @@ protected:
 	virtual void BeginPlay() override;
 	
 	void Move(const FInputActionValue& Value);
+	
+	void Exit(const FInputActionValue& Value);
 	
 	UPROPERTY(EditAnywhere, Category="Movement")
 	FVector Velocity;
