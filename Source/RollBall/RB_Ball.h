@@ -25,11 +25,15 @@ class ROLLBALL_API ARB_Ball : public APawn
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Ball|Input", meta=(AllowPrivateAccess="true"))
 	UInputAction* ExitAction;
 	
+#if WITH_EDITORONLY_DATA
+	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Ball|Component", meta=(AllowPrivateAccess="true"))
 	UArrowComponent* ForwardArrow;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Ball|Component", meta=(AllowPrivateAccess="true"))
 	UArrowComponent* PhysicsArrow;
+	
+#endif
 
 public:
 	
@@ -52,8 +56,12 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Movement")
 	float RollTorque;
 	
+#if WITH_EDITORONLY_DATA
+	
 	UPROPERTY(EditAnywhere, Category="Movement")
 	bool bIsDebug = false;
+	
+#endif
 
 public:
 	

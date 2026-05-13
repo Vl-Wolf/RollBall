@@ -17,6 +17,8 @@ ARB_Ball::ARB_Ball()
 	BallMesh->SetSimulatePhysics(true);
 	RootComponent = BallMesh;
 		
+#if WITH_EDITOR
+	
 	ForwardArrow = CreateDefaultSubobject<UArrowComponent>("ForwardArrow");
 	ForwardArrow->SetupAttachment(BallMesh);
 	ForwardArrow->ArrowSize = 2.0f;
@@ -26,18 +28,24 @@ ARB_Ball::ARB_Ball()
 	PhysicsArrow->SetupAttachment(BallMesh);
 	PhysicsArrow->ArrowSize = 2.0f;
 	PhysicsArrow->ArrowColor = FColor::Blue;
+	
+#endif
 }
 
 void ARB_Ball::BeginPlay()
 {
 	Super::BeginPlay();
 	
+#if WITH_EDITOR
+	
 	if (bIsDebug)
 	{
 		ForwardArrow->SetHiddenInGame(!bIsDebug);
 		PhysicsArrow->SetHiddenInGame(!bIsDebug);
 	}
-
+	
+#endif
+	
 	if (ACameraActor* LevelCamera = Cast<ACameraActor>(UGameplayStatics::GetActorOfClass(GetWorld(), ACameraActor::StaticClass())))
 	{
 		if (APlayerController* PC = Cast<APlayerController>(Controller))
@@ -82,11 +90,15 @@ void ARB_Ball::Exit(const FInputActionValue& Value)
 void ARB_Ball::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-		
+	
+#if WITH_EDITOR
+	
 	if (Velocity.Length() > 0.0f)
 	{
 		PhysicsArrow->SetWorldRotation(FRotationMatrix::MakeFromX(Velocity).Rotator());
 	}
+	
+#endif
 }
 
 

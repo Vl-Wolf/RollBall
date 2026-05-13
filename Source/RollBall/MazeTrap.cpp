@@ -13,7 +13,12 @@ AMazeTrap::AMazeTrap()
 	
 	TriggerBox = CreateDefaultSubobject<UBoxComponent>(TEXT("TriggerBox"));
 	RootComponent = TriggerBox;
+	
+#if WITH_EDITOR
+
 	TriggerBox->SetHiddenInGame(false);
+	
+#endif
 }
 
 void AMazeTrap::SetExit(bool Exit)
