@@ -348,5 +348,10 @@
 			"Name": "RigVM",
 			"Enabled": false
 		}
+	],
+	"TargetPlatforms": [
+		"Linux",
+		"LinuxArm64",
+		"Windows"
 	]
 }

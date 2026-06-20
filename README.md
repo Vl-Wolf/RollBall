@@ -6,6 +6,11 @@
 
 # RollBall — Unreal Engine 5.5
 
+![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.5.4-black?logo=unrealengine)
+![C++](https://img.shields.io/badge/C%2B%2B-100%25-blue?logo=cplusplus)
+![Platform](https://img.shields.io/badge/Platform-PC%20%7C%20Steam%20Deck-lightblue)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
+
 > Procedurally generated maze game where a physics-simulated ball navigates traps and seeks the exit — written entirely in C++, playable on PC and Steam Deck.
 
 ### About
@@ -13,6 +18,8 @@
 RollBall is a top-down physics arcade game developed in **Unreal Engine 5.5** using **C++**. Every run places the player inside a freshly generated maze. The goal is simple: reach the exit tile without falling into traps. Traps reset the level with the same seed (same maze); the exit generates a new seed and spawns a new maze — creating an endless loop of unique layouts.
 
 The game supports **keyboard, gamepad, and Steam Deck**.
+
+👾 **[Play the demo on itch.io →](https://vl-wolf.itch.io/roll-ball)**
 
 ### Core Mechanics
 
@@ -86,6 +93,11 @@ MIT © Vl-Wolf
 
 # RollBall — Unreal Engine 5.5
 
+![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.5.4-black?logo=unrealengine)
+![C++](https://img.shields.io/badge/C%2B%2B-100%25-blue?logo=cplusplus)
+![Platform](https://img.shields.io/badge/Platform-PC%20%7C%20Steam%20Deck-lightblue)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
+
 > Игра с процедурно генерируемым лабиринтом, где физический шар прокладывает путь сквозь ловушки к выходу — написана полностью на C++, работает на PC и Steam Deck.
 
 ### О проекте
@@ -93,6 +105,8 @@ MIT © Vl-Wolf
 RollBall — физическая аркада с видом сверху на **Unreal Engine 5.5** и **C++**. Каждый запуск помещает игрока в новый уникальный лабиринт. Цель проста: добраться до выходной клетки, не попав в ловушки. Ловушка перезапускает уровень с тем же сидом; выход генерирует новый сид и новый лабиринт — создавая бесконечный цикл уникальных раскладок.
 
 Игра поддерживает **клавиатуру, геймпад и Steam Deck**.
+
+👾 **[Демо на itch.io →](https://vl-wolf.itch.io/roll-ball)**
 
 ### Основные механики
 
